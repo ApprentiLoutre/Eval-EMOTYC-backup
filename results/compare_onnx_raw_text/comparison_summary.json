@@ -1,0 +1,63 @@
+{
+  "source_xlsx": "/workspaces/workspace/Eval-EMOTYC/golds/CyberAdoAgg_gold_global_total.xlsx",
+  "n_samples": 781,
+  "condition": {
+    "template": null,
+    "use_context": false,
+    "input_policy": "one_TEXT_cell_equals_one_input",
+    "threshold": 0.5,
+    "add_special_tokens": false,
+    "tokenizer_path": "/workspaces/workspace/Eval-EMOTYC/model_onnx/tokenizer.json"
+  },
+  "models": {
+    "emotyc_bin": {
+      "model_dir": "/workspaces/workspace/EMOTYC_bin",
+      "model_path": "/workspaces/workspace/EMOTYC_bin/model.onnx",
+      "global_metrics": {
+        "micro_f1": 0.4007,
+        "macro_f1": 0.2609,
+        "exact_match": 0.4315,
+        "exact_match_count": 337,
+        "n_samples": 781,
+        "n_labels": 19
+      },
+      "group_macro_f1": {
+        "meta": 0.5825,
+        "modes": 0.2742,
+        "types": 0.3902,
+        "emotions": 0.208
+      }
+    },
+    "default_model_onnx": {
+      "model_dir": "/workspaces/workspace/Eval-EMOTYC/model_onnx",
+      "model_path": "/workspaces/workspace/Eval-EMOTYC/model_onnx/model.onnx",
+      "global_metrics": {
+        "micro_f1": 0.4241,
+        "macro_f1": 0.2213,
+        "exact_match": 0.233,
+        "exact_match_count": 182,
+        "n_samples": 781,
+        "n_labels": 19
+      },
+      "group_macro_f1": {
+        "meta": 0.6456,
+        "modes": 0.2616,
+        "types": 0.3786,
+        "emotions": 0.1464
+      }
+    }
+  },
+  "delta_default_minus_emotyc_bin": {
+    "global_metrics": {
+      "micro_f1": 0.0234,
+      "macro_f1": -0.0396,
+      "exact_match": -0.1985
+    },
+    "group_macro_f1": {
+      "meta": 0.0631,
+      "modes": -0.0126,
+      "types": -0.0116,
+      "emotions": -0.0616
+    }
+  }
+}
